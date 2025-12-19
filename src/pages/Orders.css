@@ -1,0 +1,184 @@
+.orders-page {
+    padding-bottom: 100px;
+}
+
+/* Header */
+.orders-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+    padding-top: var(--spacing-md);
+}
+
+.orders-header .spinning {
+    animation: spin 1s linear infinite;
+}
+
+/* Loading */
+.orders-loading {
+    display: flex;
+    justify-content: center;
+    padding: var(--spacing-2xl);
+}
+
+/* Empty State */
+.orders-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-2xl);
+    text-align: center;
+}
+
+.orders-empty .empty-icon {
+    color: var(--text-light);
+    margin-bottom: var(--spacing-md);
+}
+
+.orders-empty h3 {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.orders-empty p {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
+/* Orders List */
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* Order Card */
+.order-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.order-card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.order-service-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+}
+
+.order-service-icon.groceries {
+    background: var(--gradient-orange);
+}
+
+.order-service-icon.package {
+    background: var(--gradient-primary);
+}
+
+.order-service-icon.custom {
+    background: var(--gradient-pink);
+}
+
+.order-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.order-info h3 {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.order-date {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+/* Description */
+.order-description {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--bg-secondary);
+    border-radius: var(--border-radius-sm);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Footer */
+.order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--bg-secondary);
+}
+
+.order-locations {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.order-locations .location {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.order-locations .location.pickup::before {
+    content: '📍 ';
+}
+
+.order-locations .location.dropoff::before {
+    content: '🏁 ';
+}
+
+.order-price {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--accent-primary);
+    white-space: nowrap;
+}
+
+/* Track Button */
+.track-btn {
+    width: 100%;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    background: var(--gradient-primary);
+    color: white;
+    padding: var(--spacing-sm) var(--spacing-md);
+    margin-top: var(--spacing-sm);
+    box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+}
+
+.track-btn:hover {
+    box-shadow: 0 6px 16px rgba(108, 99, 255, 0.4);
+    transform: translateY(-1px);
+}
+
+.track-btn:active {
+    transform: translateY(0);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}

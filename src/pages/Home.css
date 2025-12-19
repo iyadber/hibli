@@ -1,0 +1,265 @@
+.home-page {
+    padding-bottom: 100px;
+}
+
+/* Header */
+.home-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+    padding-top: var(--spacing-md);
+}
+
+.home-greeting-text {
+    font-size: var(--font-size-md);
+    color: var(--text-muted);
+}
+
+.home-greeting-name {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.home-avatar {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+/* Location Card */
+.home-location-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-lg);
+}
+
+.location-content {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.location-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--gradient-green);
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.location-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.location-label {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.location-address {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.location-change {
+    transform: rotate(180deg);
+}
+
+/* Stats */
+.home-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--spacing-md);
+}
+
+.stat-icon {
+    color: var(--accent-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.stat-value {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.stat-label {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+/* Services */
+.home-services {
+    margin-bottom: var(--spacing-xl);
+}
+
+.section-title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+}
+
+@media (max-width: 400px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .services-grid .neu-service-card:last-child {
+        grid-column: span 2;
+    }
+}
+
+.neu-service-icon.orange {
+    background: var(--gradient-orange);
+}
+
+.neu-service-icon.primary {
+    background: var(--gradient-primary);
+}
+
+.neu-service-icon.pink {
+    background: var(--gradient-pink);
+}
+
+/* Recent Orders */
+.home-recent {
+    margin-bottom: var(--spacing-lg);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.section-link {
+    background: none;
+    border: none;
+    color: var(--accent-primary);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-family);
+}
+
+.recent-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-2xl);
+    text-align: center;
+}
+
+.recent-empty-icon {
+    color: var(--text-light);
+    margin-bottom: var(--spacing-md);
+}
+
+.recent-empty p {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.recent-empty span {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
+/* Recent Orders Loading */
+.recent-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl);
+}
+
+/* Recent Orders List */
+.recent-orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.recent-order-card {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.recent-order-card:hover {
+    transform: translateY(-2px);
+}
+
+.recent-order-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+}
+
+.recent-order-icon.groceries {
+    background: var(--gradient-orange);
+}
+
+.recent-order-icon.package {
+    background: var(--gradient-primary);
+}
+
+.recent-order-icon.custom {
+    background: var(--gradient-pink);
+}
+
+.recent-order-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.recent-order-info h4 {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.recent-order-date {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.recent-order-card .neu-badge {
+    flex-shrink: 0;
+}

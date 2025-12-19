@@ -1,0 +1,235 @@
+.new-order-page {
+    padding-bottom: var(--spacing-xl);
+}
+
+/* Header */
+.order-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+    padding-top: var(--spacing-md);
+}
+
+.back-btn {
+    flex-shrink: 0;
+}
+
+.order-header-info {
+    flex: 1;
+}
+
+.order-header-info h1 {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.order-steps {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.order-steps span {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--bg-secondary);
+    box-shadow: var(--shadow-inset);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all var(--transition-fast);
+}
+
+.order-steps span.active {
+    background: var(--gradient-primary);
+    box-shadow: none;
+    color: white;
+}
+
+.order-type-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.order-type-icon.orange {
+    background: var(--gradient-orange);
+}
+
+.order-type-icon.primary {
+    background: var(--gradient-primary);
+}
+
+.order-type-icon.pink {
+    background: var(--gradient-pink);
+}
+
+/* Step */
+.order-step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.step-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.step-icon {
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+    background: var(--bg-card);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-outset-sm);
+    color: var(--accent-primary);
+}
+
+.step-icon.pickup {
+    color: var(--accent-green);
+}
+
+.step-icon.dropoff {
+    color: var(--accent-orange);
+}
+
+.step-header h2 {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.step-header p {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
+.step-content {
+    flex: 1;
+}
+
+/* Textarea */
+.order-textarea {
+    resize: none;
+    min-height: 120px;
+    line-height: 1.8;
+}
+
+/* Address preview in summary */
+.address-preview {
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    direction: rtl;
+}
+
+/* Order Summary */
+.order-summary {
+    margin-top: var(--spacing-md);
+}
+
+.order-summary h3 {
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--bg-secondary);
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-row span:first-child {
+    color: var(--text-muted);
+}
+
+.summary-row span:last-child {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.summary-row .price {
+    color: var(--accent-primary);
+}
+
+/* Next Button */
+.order-next-btn {
+    width: 100%;
+    height: 48px;
+    margin-top: auto;
+}
+
+/* Success Screen */
+.new-order-success {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl);
+    text-align: center;
+}
+
+.success-icon {
+    margin-bottom: var(--spacing-xl);
+}
+
+.success-circle {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 8px 24px rgba(72, 187, 120, 0.4);
+    animation: success-pop 0.5s ease;
+}
+
+@keyframes success-pop {
+    0% {
+        transform: scale(0);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.new-order-success h2 {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.new-order-success p {
+    font-size: var(--font-size-md);
+    color: var(--text-muted);
+}

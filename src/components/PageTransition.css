@@ -1,0 +1,34 @@
+/* Page Transition Container */
+/* Wrapper to contain the sliding pages */
+.page-transition-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    /* Use Grid to overlap components for smooth transition */
+    display: grid;
+    grid-template-areas: "page";
+}
+
+.page-transition {
+    grid-area: page;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    /* Ensure the element is positioned for transform to work */
+    position: relative;
+    background-color: var(--background-color, #f8f9fa);
+  
+    /* Space for navbar */
+    overflow-y: auto;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .page-transition {
+        /* Framer Motion respects this automatically, but we add fallback */
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -1,0 +1,98 @@
+/* Theme Toggle Button */
+.theme-toggle-btn {
+    position: relative;
+    width: 60px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    outline: none;
+}
+
+.toggle-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-card);
+    border-radius: var(--border-radius-full);
+    box-shadow: var(--shadow-inset);
+    transition: all var(--transition-normal);
+    overflow: hidden;
+}
+
+.theme-toggle-btn.dark .toggle-track {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+}
+
+.toggle-thumb {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 24px;
+    height: 24px;
+    background: var(--bg-card);
+    border-radius: var(--border-radius-full);
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15), -1px -1px 3px rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 2;
+}
+
+.theme-toggle-btn.light .toggle-thumb {
+    color: #f59e0b;
+}
+
+.theme-toggle-btn.dark .toggle-thumb {
+    right: calc(100% - 28px);
+    background: #1e293b;
+    color: #fbbf24;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3), -1px -1px 3px rgba(255, 255, 255, 0.1);
+}
+
+.toggle-icons {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    pointer-events: none;
+}
+
+.sun-icon {
+    color: #f59e0b;
+    opacity: 0.3;
+    transition: opacity var(--transition-normal);
+}
+
+.moon-icon {
+    color: #94a3b8;
+    opacity: 0.3;
+    transition: opacity var(--transition-normal);
+}
+
+.theme-toggle-btn.dark .sun-icon {
+    opacity: 0.5;
+}
+
+.theme-toggle-btn.light .moon-icon {
+    opacity: 0.5;
+}
+
+/* Hover Effects */
+.theme-toggle-btn:hover .toggle-thumb {
+    transform: scale(1.05);
+}
+
+.theme-toggle-btn:active .toggle-thumb {
+    transform: scale(0.95);
+}
+
+/* Focus State */
+.theme-toggle-btn:focus-visible .toggle-track {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
