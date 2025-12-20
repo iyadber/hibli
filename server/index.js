@@ -25,7 +25,7 @@ const PORT = process.env.PORT || 3000;
 
 // Enable CORS for frontend
 app.use(cors({
-    origin: ['http://localhost:5173', 'http://localhost:3000'],
+    origin: '*', // Allow all origins for mobile app access
     credentials: true
 }));
 

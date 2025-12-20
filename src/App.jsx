@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useState, useEffect, createContext, useContext } from 'react'
+import { handleMockApi } from './services/localBackend'
 
 // Theme
 import { ThemeProvider } from './contexts/ThemeContext'
@@ -81,9 +82,20 @@ function App() {
     localStorage.removeItem('user')
   }
 
+  // Local Mock Backend
+
+
   // API call helper
   const apiCall = async (endpoint, options = {}) => {
-    const baseUrl = 'http://localhost:3000/api'
+    // FORCE LOCAL MODE based on user request "avry thing should work on the application local"
+    const USE_LOCAL_MODE = true;
+
+    if (USE_LOCAL_MODE) {
+      return await handleMockApi(endpoint, options);
+    }
+
+    // Original Remote Logic
+    const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000/api'
     const headers = {
       'Content-Type': 'application/json',
       ...(token && { 'Authorization': `Bearer ${token}` }),
