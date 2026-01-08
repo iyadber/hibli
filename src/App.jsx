@@ -1,5 +1,6 @@
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { useState, useEffect, createContext, useContext } from 'react'
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { useState, useEffect, createContext, useContext, useRef } from 'react'
+import { App as CapacitorApp } from '@capacitor/app'
 import { handleMockApi } from './services/localBackend'
 
 // Theme
@@ -154,6 +155,36 @@ function App() {
 // Separate component to use useLocation inside Router context
 function AppContent({ user }) {
   const location = useLocation()
+  const navigate = useNavigate()
+  // Keep track of current path for the listener
+  const locationRef = useRef(location)
+
+  useEffect(() => {
+    locationRef.current = location
+  }, [location])
+
+  useEffect(() => {
+    let listenerHandle
+
+    const setupListener = async () => {
+      listenerHandle = await CapacitorApp.addListener('backButton', ({ canGoBack }) => {
+        const currentPath = locationRef.current.pathname
+        if (!['/', '/login', '/welcome'].includes(currentPath)) {
+          navigate(-1)
+        } else {
+          CapacitorApp.exitApp()
+        }
+      })
+    }
+
+    setupListener()
+
+    return () => {
+      if (listenerHandle) {
+        listenerHandle.remove()
+      }
+    }
+  }, [navigate])
 
   // Determine active nav item based on current path
   const getActiveNav = () => {
